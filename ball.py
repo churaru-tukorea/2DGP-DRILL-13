@@ -19,6 +19,8 @@ class Ball:
         # 그럴려면 공 그리기도 sx와 sy로 해서 그려놓으면 되나?
         sx = self.x - common.court.window_left
         sy = self.y - common.court.window_bottom
+        # 안그리는게 아니라 이게 화면 밖에서도 이게 충돌이나 상호작용이 있는 경우도 있으니까 그냥 그리는게 맞다 보통의 경우에는
+
         self.image.draw(sx, sy)
 
     def update(self):
