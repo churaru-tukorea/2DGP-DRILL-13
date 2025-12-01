@@ -9,6 +9,7 @@ import common
 
 from boy import Boy
 from court import Court
+from ball import Ball
 
 
 def handle_events():
@@ -29,6 +30,12 @@ def init():
 
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
+
+    #공 100개를 생성하고 common.court 안 속 랜덤한 위치에 넣을거. 이때 balls를 common에 있는 그걸로 게임월드에 넣으면?
+    #list comprehension으로 공 100개 생성
+    common.balls = [Ball(random.randint(25, common.court.w - 25), random.randint(25, common.court.h - 25))
+                    for _ in range(100)]
+
 
 
 def finish():
