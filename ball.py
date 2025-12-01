@@ -1,6 +1,7 @@
 from pico2d import *
 import game_world
 import game_framework
+import common
 
 PIXEL_PER_METER = (1.0 / 0.03)  # 1pixel = 3cm, 1m = 33.33 pixel
 GRAVITY = 9.8  # 중력 가속도 (m/s²)
@@ -13,10 +14,11 @@ class Ball:
             Ball.image = load_image('ball21x21.png')
         self.x, self.y = x, y
 
-
     def draw(self):
-        self.image.draw(self.x, self.y)
-        draw_rectangle(*self.get_bb())
+        # court의 물리 좌표계에 배치되지만 스크롤링 안에 들어왔을 때만 그리는게 맞는듯?
+        sx = self.x - common.court.window_left
+        sy = self.y - common.court.window_bottom
+        self.image.draw(sx, sy)
 
     def update(self):
         pass

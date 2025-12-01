@@ -35,6 +35,9 @@ def init():
     #list comprehension으로 공 100개 생성
     common.balls = [Ball(random.randint(25, common.court.w - 25), random.randint(25, common.court.h - 25))
                     for _ in range(100)]
+    game_world.add_objects(common.balls, 1)
+
+    game_world.add_collision_pair('boy:ball', common.boy, None)
     for ball in common.balls:
         game_world.add_collision_pair('boy:ball', None, ball)
 
