@@ -16,6 +16,7 @@ class Ball:
 
     def draw(self):
         # court의 물리 좌표계에 배치되지만 스크롤링 안에 들어왔을 때만 그리는게 맞는듯?
+        # 그럴려면 공 그리기도 sx와 sy로 해서 그려놓으면 되나?
         sx = self.x - common.court.window_left
         sy = self.y - common.court.window_bottom
         self.image.draw(sx, sy)
